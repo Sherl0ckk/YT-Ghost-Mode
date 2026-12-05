@@ -1,0 +1,107 @@
+/* GhostWatch "Editorial Stealth" Design Tokens
+ * Breaks default shadcn/AI template look via the 3 personality levers:
+ * 1. Editorial Serif + Precision Sans + Tabular Mono
+ * 2. Warm Carbon (#0B0B0C) & Bone (#F4F3EF) + Single Phosphor Vermilion (#FF5A36) signal
+ * 3. Architectural 6px / 10px radii with 1px inner-luminance hairline shadows
+ */
+
+:root,
+[data-theme="dark"] {
+  --gw-canvas: #0b0b0c;
+  --gw-surface: #121214;
+  --gw-surface-elevated: #19191c;
+  --gw-surface-hover: #212126;
+
+  --gw-ink: #f4f3ef;
+  --gw-ink-secondary: #a1a09a;
+  --gw-ink-muted: #706f6a;
+
+  --gw-signal: #ff5a36;
+  --gw-signal-soft: rgba(255, 90, 54, 0.14);
+  --gw-verified: #2ecc71;
+  --gw-verified-soft: rgba(46, 204, 113, 0.14);
+
+  --gw-hairline: rgba(255, 255, 255, 0.08);
+  --gw-hairline-strong: rgba(255, 255, 255, 0.15);
+  --gw-shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 0 0 1px rgba(255, 255, 255, 0.07), 0 12px 32px -12px rgba(0, 0, 0, 0.65);
+
+  --gw-radius-control: 6px;
+  --gw-radius-card: 10px;
+  --gw-radius-pill: 9999px;
+
+  --gw-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --gw-font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --gw-font-sans: "Geist", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --gw-font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+[data-theme="light"] {
+  --gw-canvas: #f7f6f2;
+  --gw-surface: #ffffff;
+  --gw-surface-elevated: #f1efe9;
+  --gw-surface-hover: #e8e5dc;
+
+  --gw-ink: #171717;
+  --gw-ink-secondary: #52514d;
+  --gw-ink-muted: #7d7c76;
+
+  --gw-signal: #e84825;
+  --gw-signal-soft: rgba(232, 72, 37, 0.1);
+  --gw-verified: #169c50;
+  --gw-verified-soft: rgba(22, 156, 80, 0.1);
+
+  --gw-hairline: rgba(23, 23, 23, 0.09);
+  --gw-hairline-strong: rgba(23, 23, 23, 0.18);
+  --gw-shadow-card: 0 0 0 1px rgba(23, 23, 23, 0.08), 0 8px 24px -12px rgba(23, 23, 23, 0.12);
+}
+
+.gw-font-serif {
+  font-family: var(--gw-font-serif);
+}
+
+.gw-font-sans {
+  font-family: var(--gw-font-sans);
+}
+
+.gw-font-mono {
+  font-family: var(--gw-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.gw-micro-label {
+  font-family: var(--gw-font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gw-ink-muted);
+}
+
+.gw-surface-card {
+  background-color: var(--gw-surface);
+  border-radius: var(--gw-radius-card);
+  box-shadow: var(--gw-shadow-card);
+}
+
+@keyframes gw-dot-wave {
+  0%, 100% {
+    opacity: 0.22;
+    transform: scale(0.84);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.gw-dot-cell {
+  animation: gw-dot-wave 1.35s var(--gw-ease-out) infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gw-dot-cell {
+    animation: none;
+    opacity: 0.85;
+  }
+}

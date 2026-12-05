@@ -1,0 +1,22 @@
+{
+  "name": "ghostwatch",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:ext": "npm run dev --workspace=@ghostwatch/extension",
+    "dev:web": "npm run dev --workspace=@ghostwatch/web",
+    "dev:api": "npm run dev --workspace=@ghostwatch/api",
+    "build": "npm run build --workspace=@ghostwatch/shared && npm run build --workspace=@ghostwatch/ui && npm run build --workspace=@ghostwatch/extension && npm run build --workspace=@ghostwatch/api && npm run build --workspace=@ghostwatch/web",
+    "build:ext": "npm run build --workspace=@ghostwatch/shared && npm run build --workspace=@ghostwatch/ui && npm run build --workspace=@ghostwatch/extension",
+    "build:web": "npm run build --workspace=@ghostwatch/shared && npm run build --workspace=@ghostwatch/ui && npm run build --workspace=@ghostwatch/web",
+    "build:api": "npm run build --workspace=@ghostwatch/shared && npm run build --workspace=@ghostwatch/api",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2"
+  }
+}

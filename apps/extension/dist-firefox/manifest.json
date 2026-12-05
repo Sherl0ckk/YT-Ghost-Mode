@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "GhostWatch — Algorithm-Safe Viewing",
+  "version": "0.1.0",
+  "description": "Watch any YouTube video once with full Premium perks and zero algorithmic aftermath. 4-layer Phantom 204 shield + Time-Machine Undo.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "ghostwatch@ghostwatch.app",
+      "strict_min_version": "128.0"
+    }
+  },
+  "permissions": [
+    "declarativeNetRequest",
+    "declarativeNetRequestWithHostAccess",
+    "storage",
+    "tabs",
+    "scripting",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "*://*.youtube.com/*",
+    "*://youtu.be/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "GhostWatch — Algorithm Shield"
+  },
+  "background": {
+    "scripts": ["background.js"],
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["phantom.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["empty-ok.json"],
+      "matches": ["*://*.youtube.com/*"]
+    }
+  ]
+}

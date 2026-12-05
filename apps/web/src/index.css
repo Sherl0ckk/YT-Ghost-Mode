@@ -1,0 +1,9 @@
+@import "tailwindcss";
+@import "@ghostwatch/ui/tokens.css";
+
+body {
+  margin: 0;
+  background-color: var(--gw-canvas);
+  color: var(--gw-ink);
+  font-family: var(--gw-font-sans);
+}
