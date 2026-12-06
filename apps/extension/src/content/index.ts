@@ -6,7 +6,26 @@ import {
   type PlatformManifest,
 } from '@ghostwatch/shared';
 
-const GHOST_SVG = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 10h.01M15 10h.01M12 2a8 8 0 0 0-8 8v11l2.5-2 2.5 2 3-2 3 2 2.5-2L20 21V10a8 8 0 0 0-8-8Z"/></svg>`;
+function createGhostIconSvg(): SVGSVGElement {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('width', '14');
+  svg.setAttribute('height', '14');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '1.8');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+
+  const path = document.createElementNS(ns, 'path');
+  path.setAttribute(
+    'd',
+    'M9 10h.01M15 10h.01M12 2a8 8 0 0 0-8 8v11l2.5-2 2.5 2 3-2 3 2 2.5-2L20 21V10a8 8 0 0 0-8-8Z'
+  );
+  svg.appendChild(path);
+  return svg;
+}
 
 let isGhostActive = false;
 let currentSession: GhostSession | null = null;
@@ -50,15 +69,14 @@ function mountOrUpdateHud() {
 
     const showHairline = currentSettings?.showTopAuraHairline ?? true;
 
-    hudShadow.innerHTML = `
-      <style>
+    const styleEl = document.createElement('style');
+    styleEl.textContent = `
         :host { all: initial; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
         .gw-hairline {
           position: fixed;
           top: 0; left: 0; right: 0;
           height: 2px;
           background: linear-gradient(90deg, rgba(255,90,54,0.15), #FF5A36 50%, rgba(255,90,54,0.15));
-          opacity: ${showHairline ? '0.85' : '0'};
           pointer-events: none;
         }
         .gw-pill {
@@ -135,30 +153,61 @@ function mountOrUpdateHud() {
           pointer-events: none;
         }
         .gw-toast.visible { opacity: 1; transform: translateY(0); }
-      </style>
-      <div class="gw-hairline"></div>
-      <div class="gw-toast" id="gw-toast"></div>
-      <div class="gw-pill" role="status" aria-live="polite">
-        <span class="gw-dot-grid" aria-hidden="true">
-          ${[0, 120, 240, 120, 240, 360, 240, 360, 480]
-            .map((d) => `<span class="gw-dot" style="animation-delay:${d}ms"></span>`)
-            .join('')}
-        </span>
-        <span>Ghost Shield</span>
-        <span class="gw-sep"></span>
-        <span class="gw-mono"><strong id="gw-count">${currentSession?.signalsAbsorbed ?? 0}</strong> absorbed</span>
-        <button class="gw-exit" id="gw-exit-btn" title="Exit Ghost Mode on this tab">Exit</button>
-      </div>
     `;
 
+    const hairline = document.createElement('div');
+    hairline.className = 'gw-hairline';
+    hairline.style.opacity = showHairline ? '0.85' : '0';
+
+    const toastEl = document.createElement('div');
+    toastEl.className = 'gw-toast';
+    toastEl.id = 'gw-toast';
+
+    const pill = document.createElement('div');
+    pill.className = 'gw-pill';
+    pill.setAttribute('role', 'status');
+    pill.setAttribute('aria-live', 'polite');
+
+    const dotGrid = document.createElement('span');
+    dotGrid.className = 'gw-dot-grid';
+    dotGrid.setAttribute('aria-hidden', 'true');
+    for (const d of [0, 120, 240, 120, 240, 360, 240, 360, 480]) {
+      const dot = document.createElement('span');
+      dot.className = 'gw-dot';
+      dot.style.animationDelay = `${d}ms`;
+      dotGrid.appendChild(dot);
+    }
+
+    const labelSpan = document.createElement('span');
+    labelSpan.textContent = 'Ghost Shield';
+
+    const sep = document.createElement('span');
+    sep.className = 'gw-sep';
+
+    const mono = document.createElement('span');
+    mono.className = 'gw-mono';
+    const countStrong = document.createElement('strong');
+    countStrong.id = 'gw-count';
+    countStrong.textContent = String(currentSession?.signalsAbsorbed ?? 0);
+    mono.append(countStrong, document.createTextNode(' absorbed'));
+
+    const exitBtn = document.createElement('button');
+    exitBtn.className = 'gw-exit';
+    exitBtn.id = 'gw-exit-btn';
+    exitBtn.title = 'Exit Ghost Mode on this tab';
+    exitBtn.textContent = 'Exit';
+
+    pill.append(dotGrid, labelSpan, sep, mono, exitBtn);
+    hudShadow.append(styleEl, hairline, toastEl, pill);
+
     document.documentElement.appendChild(hudHost);
-    hudCountEl = hudShadow.getElementById('gw-count');
-    hudToastEl = hudShadow.getElementById('gw-toast');
-    hudShadow.getElementById('gw-exit-btn')?.addEventListener('click', () => {
+    hudCountEl = countStrong;
+    hudToastEl = toastEl;
+    exitBtn.addEventListener('click', () => {
       chrome.runtime.sendMessage({ type: 'TOGGLE_CURRENT_TAB_GHOST' }, () => {
         isGhostActive = false;
         currentSession = null;
-        window.postMessage({ source: 'GHOSTWATCH_CTRL', active: false }, '*');
+        window.postMessage({ source: 'GHOSTWATCH_CTRL', active: false }, window.location.origin);
         mountOrUpdateHud();
       });
     });
@@ -195,8 +244,8 @@ function injectThumbnailButtons() {
     btnHost.style.cssText = 'position:absolute;top:8px;left:8px;z-index:40;';
     const shadow = btnHost.attachShadow({ mode: 'closed' });
 
-    shadow.innerHTML = `
-      <style>
+    const btnStyle = document.createElement('style');
+    btnStyle.textContent = `
         button {
           all: unset;
           display: inline-flex;
@@ -228,14 +277,16 @@ function injectThumbnailButtons() {
         button.show { opacity: 1; transform: translateY(0) scale(1); }
         .lbl { max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width 180ms cubic-bezier(0.16, 1, 0.3, 1); }
         button:hover .lbl { max-width: 68px; }
-      </style>
-      <button type="button" title="Watch in Ghost Mode (Alt+Click)">
-        ${GHOST_SVG}
-        <span class="lbl">Ghost</span>
-      </button>
     `;
 
-    const button = shadow.querySelector('button')!;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.title = 'Watch in Ghost Mode (Alt+Click)';
+    const lbl = document.createElement('span');
+    lbl.className = 'lbl';
+    lbl.textContent = 'Ghost';
+    button.append(createGhostIconSvg(), lbl);
+    shadow.append(btnStyle, button);
     container.addEventListener('mouseenter', () => button.classList.add('show'));
     container.addEventListener('mouseleave', () => button.classList.remove('show'));
 
@@ -362,7 +413,7 @@ function init() {
         patterns: activeManifest.telemetryPatterns,
         storagePrefixes: activeManifest.ephemeralStoragePrefixes,
       },
-      '*'
+      window.location.origin
     );
 
     if (document.readyState === 'loading') {

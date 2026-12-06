@@ -48,8 +48,9 @@ async function run() {
     sourcemap: false,
   });
 
-  // 5. Write cross-browser DNR empty 200 JSON target
+  // 5. Write cross-browser DNR empty 200 JSON target & copy icons
   writeFileSync(resolve(distDir, 'empty-ok.json'), '{"responseContext":{"serviceTrackingParams":[]}}');
+  cpSync(resolve(rootDir, 'icons'), resolve(distDir, 'icons'), { recursive: true });
 
   // 6. Copy Chrome manifest into dist/
   copyFileSync(resolve(rootDir, 'manifest.json'), resolve(distDir, 'manifest.json'));

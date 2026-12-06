@@ -46,7 +46,7 @@ const LOCAL_SPOOF_RESPONSES: Record<SpoofResponseKind, { status: 200 | 204; body
         category: pattern.category,
         patternId: pattern.id,
       },
-      '*'
+      window.location.origin
     );
   }
 

@@ -7,7 +7,7 @@ const TOTAL_SIGNALS_KEY = 'gw_total_signals_absorbed';
 export const DEFAULT_SETTINGS: GhostSettings = {
   engagementLockEnabled: true,
   showTopAuraHairline: true,
-  apiBaseUrl: 'http://localhost:4000',
+  apiBaseUrl: '',
 };
 
 export async function getActiveSessions(): Promise<Record<number, GhostSession>> {

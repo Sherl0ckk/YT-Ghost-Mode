@@ -15,7 +15,7 @@ import {
   type PlatformManifest,
 } from '@ghostwatch/shared';
 
-const API_BASE = 'http://localhost:4000';
+const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? '';
 
 export function App() {
   const [manifests, setManifests] = React.useState<Record<PlatformId, PlatformManifest>>(DEFAULT_MANIFESTS);
@@ -26,6 +26,7 @@ export function App() {
   const [signalsDemo, setSignalsDemo] = React.useState(142);
 
   React.useEffect(() => {
+    if (!API_BASE) return;
     fetch(`${API_BASE}/api/v1/manifests`)
       .then((r) => r.json())
       .then((data) => {
@@ -52,6 +53,14 @@ export function App() {
     const cleaned = sanitizeMediaUrl(linkInput.trim(), false);
     if (!cleaned.platform) {
       toast.error('Paste a valid YouTube, X, or Instagram URL');
+      return;
+    }
+
+    if (!API_BASE) {
+      setGeneratedLink(cleaned.cleanUrl);
+      await navigator.clipboard?.writeText(cleaned.cleanUrl);
+      toast('Stripped provenance tokens & copied clean URL');
+      setSignalsDemo((n) => n + 4);
       return;
     }
 

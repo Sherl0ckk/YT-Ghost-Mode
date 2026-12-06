@@ -3,11 +3,14 @@
   "name": "GhostWatch — Algorithm-Safe Viewing",
   "version": "0.1.0",
   "description": "Watch any YouTube video once while keeping your signed-in YouTube experience and zero algorithmic aftermath. 4-layer Phantom 204 shield + Time-Machine Undo.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
   "permissions": [
-    "declarativeNetRequest",
     "declarativeNetRequestWithHostAccess",
     "storage",
-    "tabs",
     "scripting",
     "contextMenus"
   ],
@@ -17,7 +20,12 @@
   ],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "GhostWatch — Algorithm Shield"
+    "default_title": "GhostWatch — Algorithm Shield",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
   },
   "background": {
     "service_worker": "background.js",

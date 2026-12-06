@@ -122,7 +122,7 @@ export function Popup() {
 
         <button
           type="button"
-          onClick={() => chrome.tabs.create({ url: 'http://localhost:5173' })}
+          onClick={() => chrome.tabs.create({ url: 'https://yt-ghost-mode.vercel.app/' })}
           className="inline-flex items-center gap-1 text-[11.5px] text-[#8A8984] hover:text-[#F4F3EF] transition-colors cursor-pointer"
         >
           <span>Ghost Links</span>

@@ -83,7 +83,7 @@ async function activateMainWorldPhantom(
             patterns,
             storagePrefixes,
           },
-          '*'
+          window.location.origin
         );
       },
     });
