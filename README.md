@@ -1,8 +1,8 @@
 # GhostWatch
 
-**Watch anything once — with full YouTube Premium perks and zero algorithmic aftermath.**
+**Watch anything once — while keeping your signed-in YouTube experience and zero algorithmic aftermath.**
 
-GhostWatch is a Manifest V3 browser extension (Firefox + Chrome/Chromium) paired with a MERN stack companion platform. It lets you watch one-off YouTube videos while staying logged in (preserving YouTube Premium ad-free 4K playback, captions, and account preferences) without polluting your recommendation feed or storing watch history anywhere — not on YouTube, and not in GhostWatch either.
+GhostWatch is a Manifest V3 browser extension (Firefox + Chrome/Chromium) paired with a MERN stack companion platform. It lets you watch one-off YouTube videos while staying logged in (preserving your signed-in playback quality, captions, and account preferences) without polluting your recommendation feed or storing watch history anywhere — not on YouTube, and not in GhostWatch either.
 
 ---
 
@@ -10,7 +10,7 @@ GhostWatch is a Manifest V3 browser extension (Firefox + Chrome/Chromium) paired
 
 | Workaround | Why It Breaks Down |
 | :--- | :--- |
-| **Incognito / Private Window** | Loses YouTube Premium (ads return, no 1080p Enhanced bitrate), loses age-restricted access, and hits hard login walls on platforms like Instagram & X. |
+| **Incognito / Private Window** | Loses your signed-in account & preferences, loses age-restricted access, and hits hard login walls on platforms like Instagram & X. |
 | **Pausing Watch History** | Global setting across all tabs, buried in menus, easy to forget to re-enable, and still leaks click-through (`itct`) signals. |
 | **Naive Adblock / DNR URL Blocking** | Returning `ERR_BLOCKED_BY_CLIENT` pushes failed watch events into YouTube's offline `localStorage`/`IndexedDB` retry queues — which flush later from your next normal tab. It also misses requests routed through shared Service Workers (`tabId = -1`). |
 
@@ -20,7 +20,7 @@ GhostWatch is a Manifest V3 browser extension (Firefox + Chrome/Chromium) paired
 
 1. **Layer 0 — Provenance Stripper:** Before a Ghost Tab or Ghost Peek window navigates, GhostWatch strips click-through and share tokens (`si`, `pp`, `itct`, `feature`, `ved`, `clickTrackingParams`) and removes the `Referer` header so your home feed never registers a CTR signal.
 2. **Layer 1 — MAIN-World Phantom 204 Proxy (`document_start`):** Intercepts `window.fetch`, `XMLHttpRequest`, and `navigator.sendBeacon` for telemetry endpoints (`/api/stats/playback`, `/api/stats/watchtime`, `/api/stats/atr`, `/ptracking`, `/youtubei/v1/log_event`, `/csi_204`) and returns synthetic `204 No Content` / `200 OK` responses from hardcoded local response kinds (`empty_204 | empty_json | yt_empty_context`). YouTube marks the events as synced and discards them instead of queueing retries. Also shims `navigator.serviceWorker.register` inside Ghost tabs so requests cannot escape tab isolation via `tabId = -1`.
-3. **Layer 2 — Tab-Scoped DNR Redirects:** Installs `declarativeNetRequest` session rules scoped strictly to the Ghost `tabId`, redirecting stray beacons to a bundled `/empty-ok.json` via `extensionPath` (works natively on both Firefox MV3 and Chrome MV3) while leaving `googlevideo.com` media streams untouched for full 4K60 Premium playback.
+3. **Layer 2 — Tab-Scoped DNR Redirects:** Installs `declarativeNetRequest` session rules scoped strictly to the Ghost `tabId`, redirecting stray beacons to a bundled `/empty-ok.json` via `extensionPath` (works natively on both Firefox MV3 and Chrome MV3) while leaving `googlevideo.com` media streams untouched for full native playback.
 4. **Layer 3 — Storage Ephemeralizer & Multi-Account Time-Machine Undo:** Diverts YouTube telemetry-queue `localStorage` writes into an in-memory `Map` wiped on tab close. If you accidentally click a video *normally*, **Time-Machine Undo** signs an in-tab InnerTube request (`SAPISIDHASH` + `X-Goog-AuthUser` + `X-Goog-PageId` for multi-account / Brand Account support), extracts the opaque `feedbackToken` from `FEhistory`, surgically deletes that single video via `/youtubei/v1/feedback`, reloads seamlessly at your exact timestamp inside Ghost Mode, and runs bounded eventual-consistency retries (`+8s`, `+20s`) if YouTube's backend hasn't flushed the entry yet.
 
 ---

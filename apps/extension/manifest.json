@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "GhostWatch — Algorithm-Safe Viewing",
   "version": "0.1.0",
-  "description": "Watch any YouTube video once with full Premium perks and zero algorithmic aftermath. 4-layer Phantom 204 shield + Time-Machine Undo.",
+  "description": "Watch any YouTube video once while keeping your signed-in YouTube experience and zero algorithmic aftermath. 4-layer Phantom 204 shield + Time-Machine Undo.",
   "permissions": [
     "declarativeNetRequest",
     "declarativeNetRequestWithHostAccess",

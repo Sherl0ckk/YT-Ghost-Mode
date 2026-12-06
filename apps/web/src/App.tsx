@@ -116,12 +116,12 @@ export function App() {
         {/* Editorial Hero + Single Standout Centerpiece */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-4">
-            <DotMatrixPulse active tone="signal" label="Zero History Stored · YouTube Premium Preserved" />
+            <DotMatrixPulse active tone="signal" label="Zero History Stored · Signed-In Experience Preserved" />
             <h1 className="gw-font-serif text-[46px] sm:text-[56px] leading-[1.02] tracking-[-0.02em] text-[#F4F3EF]">
               Watch anything <span className="italic text-[#FF5A36]">once</span>, leave zero trace.
             </h1>
             <p className="text-[14.5px] leading-relaxed text-[#A1A09A] max-w-xl">
-              Keep YouTube Premium ad-free 4K playback and logged-in access while GhostWatch
+              Keep your signed-in YouTube playback and account preferences while GhostWatch
               silently absorbs watch-history beacons with synthetic 204 responses. Nothing is
               logged on YouTube — and nothing is saved in GhostWatch either.
             </p>
